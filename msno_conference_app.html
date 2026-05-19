@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MSNO 2026 · Field App</title>
+<style>
+  :root {
+    --navy: #0f1e3c;
+    --navy2: #1a2f57;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --gold: #f59e0b;
+    --gold-light: #fef3c7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --gray1: #f8fafc;
+    --gray2: #f1f5f9;
+    --gray3: #e2e8f0;
+    --gray4: #94a3b8;
+    --gray5: #64748b;
+    --text: #0f172a;
+    --text2: #475569;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(15,30,60,0.10);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--gray2); color: var(--text); min-height: 100vh; }
+
+  /* ── TOP BAR ── */
+  .topbar { background: var(--navy); color: white; padding: 14px 16px 10px; position: sticky; top: 0; z-index: 100; }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; }
+  .topbar h1 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+  .topbar p { font-size: 11px; color: #93b4d4; margin-top: 1px; }
+  .key-btn { background: var(--teal); border: none; color: white; font-size: 12px; padding: 5px 11px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+  /* ── NAV TABS ── */
+  .nav { display: flex; background: var(--navy2); padding: 0 4px; border-bottom: 1px solid rgba(255,255,255,0.08); overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav button { flex-shrink: 0; background: none; border: none; color: #93b4d4; font-size: 12px; font-weight: 600; padding: 9px 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: .3px; text-transform: uppercase; }
+  .nav button.active { color: white; border-bottom-color: var(--teal); }
+
+  /* ── CONTENT ── */
+  .content { padding: 12px; max-width: 680px; margin: 0 auto; }
+
+  /* ── SUMMARY BANNER ── */
+  .summary { background: var(--navy); color: white; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .sum-item { flex: 1; min-width: 70px; text-align: center; }
+  .sum-n { font-size: 22px; font-weight: 700; color: var(--teal-light); }
+  .sum-l { font-size: 10px; color: #93b4d4; text-transform: uppercase; letter-spacing: .5px; margin-top: 1px; }
+
+  /* ── CARDS ── */
+  .card { background: var(--white); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); border: 1px solid var(--gray3); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .card-sub { font-size: 12px; color: var(--gray5); margin-top: 2px; }
+
+  /* ── BADGES ── */
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: .4px; text-transform: uppercase; }
+  .badge-ts { background: var(--teal-light); color: #0f766e; }
+  .badge-ta { background: var(--gold-light); color: #92400e; }
+  .badge-open { background: #dbeafe; color: #1e40af; }
+  .badge-gov { background: #ede9fe; color: #5b21b6; }
+  .badge-acad { background: var(--teal-light); color: #0f766e; }
+  .badge-comm { background: var(--gold-light); color: #92400e; }
+
+  /* ── OPP ROWS ── */
+  .opp-row { background: var(--gray1); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 6px; border-left: 3px solid var(--teal); }
+  .opp-row.comm { border-left-color: var(--gold); }
+  .opp-id { font-size: 10px; color: var(--gray4); font-weight: 600; margin-bottom: 2px; }
+  .opp-model { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .opp-meta { font-size: 11px; color: var(--gray5); margin-top: 3px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .opp-rev { font-size: 13px; font-weight: 700; color: var(--green); }
+
+  /* ── PEOPLE LIST ── */
+  .person-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--gray1); border: 1px solid var(--gray3); border-radius: 20px; padding: 4px 10px; font-size: 12px; color: var(--text2); margin: 3px 3px 3px 0; }
+  .person-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* ── SCHEDULE ── */
+  .sched-block { margin-bottom: 16px; }
+  .sched-time { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; padding-left: 2px; }
+  .sched-item { background: var(--white); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 5px; border: 1px solid var(--gray3); display: flex; gap: 10px; align-items: flex-start; }
+  .sched-room { font-size: 10px; color: var(--gray4); white-space: nowrap; padding-top: 2px; min-width: 70px; }
+  .sched-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .sched-speaker { font-size: 11px; color: var(--gray5); margin-top: 2px; }
+  .sched-break { background: var(--gray2); border-radius: var(--radius-sm); padding: 7px 12px; margin-bottom: 5px; font-size: 12px; color: var(--gray5); text-align: center; font-style: italic; }
+
+  /* ── NOTES ── */
+  .notes-form { background: var(--white); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .notes-form label { font-size: 12px; font-weight: 600; color: var(--navy); display: block; margin-bottom: 5px; }
+  .notes-form select, .notes-form textarea, .notes-form input { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 14px; color: var(--text); background: var(--gray1); margin-bottom: 10px; font-family: inherit; }
+  .notes-form textarea { min-height: 80px; resize: vertical; }
+  .btn { background: var(--teal); color: white; border: none; border-radius: var(--radius-sm); padding: 11px 20px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
+  .btn:active { opacity: .85; }
+  .btn-ghost { background: none; border: 1px solid var(--gray3); color: var(--gray5); }
+
+  .note-card { background: var(--white); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); border-left: 4px solid var(--teal); }
+  .note-card.followup { border-left-color: var(--gold); }
+  .note-who { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .note-when { font-size: 10px; color: var(--gray4); margin-top: 1px; }
+  .note-text { font-size: 13px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
+  .note-tag { font-size: 10px; font-weight: 700; background: var(--gold-light); color: #92400e; padding: 2px 7px; border-radius: 10px; margin-top: 6px; display: inline-block; }
+
+  /* ── AI CHAT ── */
+  .chat-wrap { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .chat-msgs { padding: 12px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; max-width: 85%; }
+  .msg.user { background: var(--navy); color: white; align-self: flex-end; border-radius: 12px 12px 3px 12px; }
+  .msg.ai { background: var(--gray1); color: var(--text); align-self: flex-start; border-radius: 12px 12px 12px 3px; border: 1px solid var(--gray3); }
+  .msg.ai.thinking { color: var(--gray4); font-style: italic; }
+  .chat-input-row { border-top: 1px solid var(--gray3); display: flex; gap: 8px; padding: 10px 12px; }
+  .chat-input-row input { flex: 1; border: 1px solid var(--gray3); border-radius: 20px; padding: 8px 14px; font-size: 14px; background: var(--gray1); }
+  .chat-send { background: var(--teal); border: none; color: white; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+  /* ── API KEY MODAL ── */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal { background: white; border-radius: var(--radius); padding: 20px; width: 100%; max-width: 380px; }
+  .modal h2 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .modal p { font-size: 12px; color: var(--gray5); margin-bottom: 14px; line-height: 1.5; }
+  .modal input { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; margin-bottom: 10px; font-family: monospace; }
+
+  /* ── QUICK PROMPTS ── */
+  .qp-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .qp { font-size: 11px; background: var(--navy); color: #93b4d4; border: none; border-radius: 20px; padding: 5px 11px; cursor: pointer; }
+  .qp:active { opacity: .8; }
+
+  .section-head { font-size: 13px; font-weight: 700; color: var(--navy); margin: 14px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .hidden { display: none; }
+  .search-box { background: white; border: 1px solid var(--gray3); border-radius: 20px; padding: 8px 14px; font-size: 14px; width: 100%; margin-bottom: 10px; }
+
+  /* ── POSTERS ── */
+  .poster-card { background: var(--white); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--gray3); display: flex; gap: 10px; align-items: flex-start; }
+  .poster-num { font-size: 13px; font-weight: 700; color: var(--teal); min-width: 24px; }
+  .poster-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .poster-inst { font-size: 11px; color: var(--gray5); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- API KEY MODAL -->
+<div class="modal-bg" id="keyModal">
+  <div class="modal">
+    <h2>🔑 API Key Required</h2>
+    <p>Enter your Anthropic API key to enable the AI assistant. Your key is stored only in this browser session and never sent anywhere except Anthropic's API.</p>
+    <input type="password" id="keyInput" placeholder="sk-ant-api03-..." />
+    <button class="btn" onclick="saveKey()">Save & Continue</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-row">
+    <div>
+      <h1>MSNO 2026 · Field App</h1>
+      <p>May 20 · John Carroll University · Dolan Science Center</p>
+    </div>
+    <button class="key-btn" onclick="document.getElementById('keyModal').style.display='flex'">⚙ Key</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="active" onclick="showTab('crm')">CRM Opps</button>
+  <button onclick="showTab('schedule')">Schedule</button>
+  <button onclick="showTab('people')">People</button>
+  <button onclick="showTab('posters')">Posters</button>
+  <button onclick="showTab('notes')">My Notes</button>
+  <button onclick="showTab('ai')">AI Assistant</button>
+</div>
+
+<!-- ══════════════════════ CRM TAB ══════════════════════ -->
+<div class="content" id="tab-crm">
+  <div class="summary">
+    <div class="sum-item"><div class="sum-n">9</div><div class="sum-l">Open Opps</div></div>
+    <div class="sum-item"><div class="sum-n">8</div><div class="sum-l">TS Accounts</div></div>
+    <div class="sum-item"><div class="sum-n">1</div><div class="sum-l">TA Account</div></div>
+    <div class="sum-item"><div class="sum-n">$7.3M</div><div class="sum-l">Total Pipeline</div></div>
+  </div>
+
+  <div class="section-head">🟢 All Open Opportunities — Conference Accounts</div>
+
+  <!-- NASA Glenn -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">NASA – Glenn Research Center</div>
+        <div class="card-sub">Governmental · <span class="badge badge-gov">Gov</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 214764</div>
+      <div class="opp-model">Helios 5 CX</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$1,704,095</span>
+        <span>Close: 2026 Q3</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Laura Wilson · MSNO President, Session IIA Chair</span>
+      <span class="person-pill"><span class="person-dot"></span>Allison Christy · Speaker IA-1</span>
+      <span class="person-pill"><span class="person-dot" style="background:#94a3b8"></span>Wayne Jennings · Speaker IB-2 (Retired)</span>
+    </div>
+  </div>
+
+  <!-- Kent State -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Kent State University</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 165513</div>
+      <div class="opp-model">Nexsa G2</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$1,120,000</span>
+        <span>Close: 2026 Q4</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Min Gao · MSNO Trustee, Planning Committee</span>
+      <span class="person-pill"><span class="person-dot"></span>Gourab Acharjee · Speaker IC-2</span>
+      <span class="person-pill"><span class="person-dot"></span>Emily Zook · Speaker IC-3</span>
+      <span class="person-pill"><span class="person-dot"></span>Courtney Wagner · Speaker IIIB-1</span>
+    </div>
+  </div>
+
+  <!-- University of Akron -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">University of Akron – Polymers</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 210536</div>
+      <div class="opp-model">Axia ChemiSEM LoVac</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$294,633</span>
+        <span>Close: 2026 Q3</span>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 210787</div>
+      <div class="opp-model">Talos F200X G2</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$1,500,000</span>
+        <span>Close: 2026 Q4</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Jack Edwards · Speaker IA-3</span>
+      <span class="person-pill"><span class="person-dot"></span>Shahrzad Dehgani · Poster #12</span>
+    </div>
+  </div>
+
+  <!-- Cleveland State -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Cleveland State University</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 233742</div>
+      <div class="opp-model">Apreo ChemiSEM LoVac</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$751,876</span>
+        <span>Close: 2026 Q3</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Miroslav Bogdanovski · MSNO Trustee, Session IIIB Chair</span>
+      <span class="person-pill"><span class="person-dot"></span>Metin Uz · Speaker IIC-1</span>
+      <span class="person-pill"><span class="person-dot"></span>Olivia Bogna · Speaker IIC-2</span>
+      <span class="person-pill"><span class="person-dot"></span>Narayana Bommidi · Student Committee</span>
+    </div>
+  </div>
+
+  <!-- Youngstown State -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Youngstown State University</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 88643</div>
+      <div class="opp-model">Helios 5 PFIB CXe</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$1,500,000</span>
+        <span>Close: 2026 Q4</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Adnan Buxamusa · Speaker IIIC-1</span>
+      <span class="person-pill"><span class="person-dot"></span>Solomon Atta · Poster #17</span>
+      <span class="person-pill"><span class="person-dot"></span>Sandra Boakye · Poster #18</span>
+      <span class="person-pill"><span class="person-dot"></span>Aydin Ulus · Poster #24</span>
+    </div>
+  </div>
+
+  <!-- Walsh -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Walsh University</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 163893</div>
+      <div class="opp-model">Axia ChemiSEM LoVac</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$145,000</span>
+        <span>Close: 2026 Q3</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot"></span>Mike Dunphy · Speaker IC-1</span>
+    </div>
+  </div>
+
+  <!-- Cleveland Museum of Natural History -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Cleveland Museum of Natural History</div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+      </div>
+    </div>
+    <div class="opp-row">
+      <div class="opp-id">OPP 253271</div>
+      <div class="opp-model">Phenom XL G3</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$90,111</span>
+        <span>Close: 2026 Q4</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Note</div>
+    <div style="font-size:12px;color:var(--gray5);background:var(--gray1);border-radius:8px;padding:8px 10px;">
+      Adjacent to keynote speaker Julianna Ly (Cleveland Museum of Art) — potential networking touchpoint.
+    </div>
+  </div>
+
+  <!-- Lubrizol — TA -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Lubrizol Corp. (Wickliffe, OH)</div>
+        <div class="card-sub">Commercial · <span class="badge badge-comm">Comm</span> <span class="badge badge-ta">TA · Tom Annerino</span></div>
+      </div>
+    </div>
+    <div class="opp-row comm">
+      <div class="opp-id">OPP 166981</div>
+      <div class="opp-model">Axia ChemiSEM LoVac</div>
+      <div class="opp-meta">
+        <span class="badge badge-open">Open</span>
+        <span class="opp-rev">$200,000</span>
+        <span>Close: 2026 Q3</span>
+      </div>
+    </div>
+    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
+    <div>
+      <span class="person-pill"><span class="person-dot" style="background:var(--gold)"></span>Kim Fraser · MSNO President Elect, Session IIIC Chair</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SCHEDULE TAB ══════════════════════ -->
+<div class="content hidden" id="tab-schedule">
+  <div class="sched-block">
+    <div class="sched-time">7:30 am</div>
+    <div class="sched-break">Registration / Continental Breakfast — Muldoon Atrium</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">8:30 am — Donahue Auditorium</div>
+    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Opening Remarks & MSNO 60th Birthday</div><div class="sched-speaker">Brian Perry · Laura Wilson · Mike Nichols</div></div></div>
+    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Keynote — "Beneath the Brushstrokes: Paintings with Microscopy & Spectroscopy"</div><div class="sched-speaker">Julianna Ly, Cleveland Museum of Art</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">9:35 am</div><div class="sched-break">Break 15 min — Muldoon Atrium</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">9:50 am — Session I (parallel)</div>
+    <div class="sched-item"><div class="sched-room">E130 IA</div><div><div class="sched-title">IA-1 · Evaluating Crystallinity in Thermoplastic Composites</div><div class="sched-speaker">Allison Christy, NASA-Glenn 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-1 · Materials Data Science Approach to Fluoroelastomer Crystallization</div><div class="sched-speaker">Laura Bruckman, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IC</div><div><div class="sched-title">IC-1 · Nitrosylcobalamin (NOCbl) Anti-Cancer Therapeutic</div><div class="sched-speaker">Mike Dunphy, Walsh University 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">10:15 am — Session I (cont.)</div>
+    <div class="sched-item"><div class="sched-room">E130 IA</div><div><div class="sched-title">IA-2 · Cellpose for Myelinated Axon Segmentation</div><div class="sched-speaker">Talya Jeter, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-2 · ToF-SIMS Spectral Interpretation & Modeling</div><div class="sched-speaker">Wayne Jennings, Retired NASA-Glenn 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IC</div><div><div class="sched-title">IC-2 · Shape Commensurability in Chirality Transfer</div><div class="sched-speaker">Gourab Acharjee, Kent State 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">10:40 am — Session I (cont.)</div>
+    <div class="sched-item"><div class="sched-room">E130 IA</div><div><div class="sched-title">IA-3 · Structural Motifs in Crosslinked Polyester Networks (TDPy-DART-MS)</div><div class="sched-speaker">Jack Edwards, U. of Akron 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-3 · Si-C Hybrid Carbon Quantum Dots</div><div class="sched-speaker">Hemal Weerasinghe, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IC</div><div><div class="sched-title">IC-3 · Protein-Bound Water Loss following Long-Term Stress</div><div class="sched-speaker">Emily Zook, Kent State 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">11:05 am</div><div class="sched-break">Break 20 min — Muldoon Atrium</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">11:25 am — Donahue Auditorium</div>
+    <div class="sched-item"><div class="sched-room">🏆 Award</div><div><div class="sched-title">Yeager Award — Automated EIS Characterization for Autonomous Laboratories</div><div class="sched-speaker">Lilly Cooper, CWRU</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">12:00 pm</div><div class="sched-break">Lunch — O'Connell Reading Room</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">12:45–2:00 pm</div><div class="sched-break">Poster Session — 2nd Floor Hallway</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">2:15 pm — Session II (parallel)</div>
+    <div class="sched-item"><div class="sched-room">E130 IIA</div><div><div class="sched-title">IIA-1 · Digital Twin of Additive Manufacturing</div><div class="sched-speaker">Tony Rollet, Carnegie Mellon</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIB</div><div><div class="sched-title">IIB-1 · Redox Mediated Wireless Heterogeneous Electrocatalysis</div><div class="sched-speaker">Rahul Singh, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-1 · Functional Platforms for Exosome Bioproduction</div><div class="sched-speaker">Metin Uz, Cleveland State 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">2:40 pm — Session II (cont.)</div>
+    <div class="sched-item"><div class="sched-room">E130 IIA</div><div><div class="sched-title">IIA-2 · Fluorescence Sensing of Anodic Corrosion in AM Stainless Steel</div><div class="sched-speaker">Hongchu Li, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIB</div><div><div class="sched-title">IIB-2 · Kinetics of Selenate Reduction via Cu on Au Electrodes</div><div class="sched-speaker">Saurabh Pathak, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-2 · Moon Landings to Defunded Labs: Communication & Outreach</div><div class="sched-speaker">Olivia Bogna, Cleveland State 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">3:05 pm — Session II (cont.)</div>
+    <div class="sched-item"><div class="sched-room">E130 IIA</div><div><div class="sched-title">IIA-3 · 18yr Relationship with a Retained Nitinol Endodontic File</div><div class="sched-speaker">Janet Gbur, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIB</div><div><div class="sched-title">IIB-3 · Nonideal Hydration in Deep Eutectic Solvents</div><div class="sched-speaker">Aaron Niño Gonzaga, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-3 · Tensile Expansion Microscopy (TExM)</div><div class="sched-speaker">Danielle Latham, CWRU</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">3:30 pm</div><div class="sched-break">Break 15 min — Muldoon Atrium</div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">3:45 pm — Session III (parallel)</div>
+    <div class="sched-item"><div class="sched-room">E130 IIIA</div><div><div class="sched-title">IIIA-1 · Greener Fischer Esterification & Unusual Rearrangements</div><div class="sched-speaker">Mike Nichols, John Carroll</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIIB</div><div><div class="sched-title">IIIB-1 · Magnetism & Microscopy Reveal Magnetite Magnetofossils</div><div class="sched-speaker">Courtney Wagner, Kent State 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIIC</div><div><div class="sched-title">IIIC-1 · SEM Analysis of PLCC Package & Reflow Soldered Joint</div><div class="sched-speaker">Adnan Buxamusa, Youngstown State 🎯</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">4:10 pm — Session III (cont.)</div>
+    <div class="sched-item"><div class="sched-room">E130 IIIA</div><div><div class="sched-title">IIIA-2 · H-π and CH-O Structures of Methanol-Benzene Complex (IR)</div><div class="sched-speaker">Jay Amicangelo, Penn State Behrend</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIIB</div><div><div class="sched-title">IIIB-2 · 2D Ti₂CTX MXenes for Heavy Metal Removal</div><div class="sched-speaker">Siraj Islam, CWRU</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIIC</div><div><div class="sched-title">IIIC-2 · Porosity of Thermally-Cured Aerosol Jet Printed Silver</div><div class="sched-speaker">Caroline Kromalic, CWRU</div></div></div>
+  </div>
+  <div class="sched-block">
+    <div class="sched-time">4:40–6:30 pm — Muldoon Atrium</div>
+    <div class="sched-item"><div class="sched-room">🥂 Reception</div><div><div class="sched-title">TRI-C Youth Tech Program · Bell Award · Best Student Poster Awards · MSNO Student & Paper Awards · Closing Comments</div><div class="sched-speaker">Chair: Brian Perry, ParkerLORD</div></div></div>
+  </div>
+  <div style="font-size:11px;color:var(--gray4);text-align:center;padding:8px 0 4px;">🎯 = Account with open CRM opportunity</div>
+</div>
+
+<!-- ══════════════════════ PEOPLE TAB ══════════════════════ -->
+<div class="content hidden" id="tab-people">
+  <input class="search-box" placeholder="🔍 Search name or institution…" oninput="filterPeople(this.value)" id="peopleSearch" />
+  <div id="peopleList"></div>
+</div>
+
+<!-- ══════════════════════ POSTERS TAB ══════════════════════ -->
+<div class="content hidden" id="tab-posters">
+  <input class="search-box" placeholder="🔍 Search poster title or presenter…" oninput="filterPosters(this.value)" id="posterSearch" />
+  <div class="section-head">Biological Sciences</div>
+  <div id="bioPosters"></div>
+  <div class="section-head">Physical Sciences</div>
+  <div id="physPosters"></div>
+</div>
+
+<!-- ══════════════════════ NOTES TAB ══════════════════════ -->
+<div class="content hidden" id="tab-notes">
+  <div class="notes-form">
+    <label>Person / Account</label>
+    <input type="text" id="note-who" placeholder="e.g. Min Gao, Kent State" />
+    <label>Note</label>
+    <textarea id="note-text" placeholder="What did you discuss? Any commitments made?"></textarea>
+    <label>Follow-up needed?</label>
+    <select id="note-followup">
+      <option value="no">No</option>
+      <option value="yes">Yes — follow up after conference</option>
+      <option value="urgent">Urgent — same day</option>
+    </select>
+    <button class="btn" onclick="saveNote()">Save Note</button>
+  </div>
+  <div class="section-head">Saved Notes</div>
+  <div id="notesList"><div style="color:var(--gray4);font-size:13px;text-align:center;padding:20px;">No notes yet — start capturing!</div></div>
+</div>
+
+<!-- ══════════════════════ AI ASSISTANT TAB ══════════════════════ -->
+<div class="content hidden" id="tab-ai">
+  <div class="qp-row">
+    <button class="qp" onclick="quickPrompt('Which CRM accounts have the biggest open opportunities at this conference?')">💰 Biggest opps</button>
+    <button class="qp" onclick="quickPrompt('Who are the key contacts I should prioritize at Kent State today?')">🎯 Kent State contacts</button>
+    <button class="qp" onclick="quickPrompt('Summarize all talks from NASA-Glenn attendees')">🚀 NASA talks</button>
+    <button class="qp" onclick="quickPrompt('What posters should I visit that relate to electron microscopy or SEM?')">🔬 SEM posters</button>
+    <button class="qp" onclick="quickPrompt('Give me a talking point for approaching Kim Fraser from Lubrizol')">💬 Lubrizol opener</button>
+    <button class="qp" onclick="quickPrompt('What is the schedule for the rest of the day from now and who should I see?')">⏱ Rest of day</button>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg ai">Hi! I'm your MSNO conference assistant. I know the full program, all 9 open CRM opportunities, and your notes. Ask me anything — who to talk to, which sessions to attend, talking points for accounts, or how to prioritize your day. 🔬</div>
+    </div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="Ask anything about the conference…" onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="chat-send" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── KEY MANAGEMENT ──
+let API_KEY = '';
+function saveKey() {
+  const k = document.getElementById('keyInput').value.trim();
+  if (!k.startsWith('sk-ant')) { alert('Please enter a valid Anthropic API key (starts with sk-ant)'); return; }
+  API_KEY = k;
+  document.getElementById('keyModal').style.display = 'none';
+}
+// Auto-hide modal if key set in URL param
+const urlKey = new URLSearchParams(location.search).get('key');
+if (urlKey) { API_KEY = urlKey; document.getElementById('keyModal').style.display = 'none'; }
+
+// ── TAB SWITCHING ──
+function showTab(name) {
+  ['crm','schedule','people','posters','notes','ai'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('hidden', t !== name);
+  });
+  document.querySelectorAll('.nav button').forEach((b, i) => {
+    b.classList.toggle('active', ['crm','schedule','people','posters','notes','ai'][i] === name);
+  });
+}
+
+// ── PEOPLE DATA ──
+const PEOPLE = [
+  {name:"Brian Perry",inst:"ParkerLORD",role:"SAS President, Planning Chair, Bell Award"},
+  {name:"Laura Wilson",inst:"NASA-Glenn",role:"MSNO President, Session IIA Chair, Closing"},
+  {name:"Mike Nichols",inst:"John Carroll University",role:"Speaker IIIA-1, Opening Remarks"},
+  {name:"Rick Kus",inst:"SAS/MSNO",role:"MSNO Treasurer, Sponsors"},
+  {name:"Jeffrey Pigott",inst:"Case Western Reserve University",role:"Keynote Chair, MSNO Past President"},
+  {name:"Julianna Ly",inst:"Cleveland Museum of Art",role:"Keynote Speaker"},
+  {name:"Janet Gbur",inst:"CWRU",role:"Session IA Chair, Speaker IIA-3"},
+  {name:"Mike Dowell",inst:"ACESS",role:"Session IB Chair"},
+  {name:"Aryel Clark",inst:"",role:"Session IC Chair"},
+  {name:"Allison Christy",inst:"NASA-Glenn 🎯",role:"Speaker IA-1"},
+  {name:"Laura Bruckman",inst:"CWRU",role:"Speaker IB-1"},
+  {name:"Mike Dunphy",inst:"Walsh University 🎯",role:"Speaker IC-1"},
+  {name:"Talya Jeter",inst:"CWRU",role:"Speaker IA-2"},
+  {name:"Wayne Jennings",inst:"Retired NASA-Glenn 🎯",role:"Speaker IB-2"},
+  {name:"Gourab Acharjee",inst:"Kent State 🎯",role:"Speaker IC-2"},
+  {name:"Jack Edwards",inst:"U. of Akron 🎯",role:"Speaker IA-3"},
+  {name:"Hemal Weerasinghe",inst:"CWRU",role:"Speaker IB-3"},
+  {name:"Emily Zook",inst:"Kent State 🎯",role:"Speaker IC-3"},
+  {name:"Lilly Cooper",inst:"CWRU",role:"2026 Yeager Award, Speaker 11:25am"},
+  {name:"Lisa Ponton",inst:"Baldwin Wallace University",role:"Yeager Award Co-Chair"},
+  {name:"Melanie Knowlton",inst:"ParkerLORD",role:"Yeager Award Co-Chair, Student Awards"},
+  {name:"Grahame Kidd",inst:"The Cleveland Clinic",role:"Session IIB Chair, MSNO Trustee"},
+  {name:"Abigail Jarosz",inst:"",role:"Session IIC Chair"},
+  {name:"Tony Rollet",inst:"Carnegie Mellon University",role:"Speaker IIA-1"},
+  {name:"Rahul Singh",inst:"CWRU",role:"Speaker IIB-1"},
+  {name:"Metin Uz",inst:"Cleveland State 🎯",role:"Speaker IIC-1"},
+  {name:"Hongchu Li",inst:"CWRU",role:"Speaker IIA-2"},
+  {name:"Saurabh Pathak",inst:"CWRU",role:"Speaker IIB-2"},
+  {name:"Olivia Bogna",inst:"Cleveland State 🎯",role:"Speaker IIC-2"},
+  {name:"Aaron Niño Gonzaga",inst:"CWRU",role:"Speaker IIB-3"},
+  {name:"Danielle Latham",inst:"CWRU",role:"Speaker IIC-3"},
+  {name:"Coleen McFarland",inst:"Envantage, Inc.",role:"Session IIIA Chair, SAS Secretary"},
+  {name:"Miroslav Bogdanovski",inst:"Cleveland State 🎯",role:"Session IIIB Chair, MSNO Trustee"},
+  {name:"Kim Fraser",inst:"Lubrizol 🎯",role:"Session IIIC Chair, MSNO President Elect"},
+  {name:"Courtney Wagner",inst:"Kent State 🎯",role:"Speaker IIIB-1"},
+  {name:"Adnan Buxamusa",inst:"Youngstown State 🎯",role:"Speaker IIIC-1"},
+  {name:"Jay Amicangelo",inst:"Penn State Behrend",role:"Speaker IIIA-2"},
+  {name:"Siraj Islam",inst:"CWRU",role:"Speaker IIIB-2"},
+  {name:"Caroline Kromalic",inst:"CWRU",role:"Speaker IIIC-2"},
+  {name:"Min Gao",inst:"Kent State 🎯",role:"MSNO Trustee, Technical Program"},
+  {name:"Tom Steele",inst:"SAS",role:"SAS Vice-President, Bell Award"},
+  {name:"Emily Graves",inst:"ParkerLORD",role:"Student Poster Awards"},
+  {name:"Regan Silvestri",inst:"Lorain County CC",role:"Technical Program"},
+  {name:"Emily Benson",inst:"The Cleveland Clinic",role:"MSNO Secretary"},
+  {name:"Narayana Bommidi",inst:"Cleveland State 🎯",role:"MSNO Student Committee"},
+  {name:"Brett Ley",inst:"CWRU",role:"MSNO Student Committee"},
+  {name:"Nicole Rashidi",inst:"Hawken School",role:"2026 Bell Memorial Award"},
+  {name:"Samipa Patel",inst:"Solon High School",role:"2026 Bell Merit Award"},
+  {name:"Shreyas Eluri",inst:"Columbia Middle School",role:"2026 Bell Special Mention"},
+];
+
+function renderPeople(list) {
+  document.getElementById('peopleList').innerHTML = list.map(p => `
+    <div class="card" style="padding:10px 12px;margin-bottom:7px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div class="card-title" style="font-size:14px;">${p.name}</div>
+        ${p.inst.includes('🎯') ? '<span style="font-size:14px;">🎯</span>' : ''}
+      </div>
+      <div class="card-sub">${p.inst.replace(' 🎯','')}</div>
+      <div style="font-size:12px;color:var(--teal);margin-top:4px;">${p.role}</div>
+    </div>`).join('');
+}
+renderPeople(PEOPLE);
+function filterPeople(q) {
+  const f = q.toLowerCase();
+  renderPeople(PEOPLE.filter(p => (p.name+p.inst+p.role).toLowerCase().includes(f)));
+}
+
+// ── POSTERS ──
+const POSTERS = [
+  {num:1,sec:'bio',presenter:"Madison Higgins",inst:"Lorain County CC",title:"The Therapeutic Role of CCR5delta32 in Aids and Neuroinflammation"},
+  {num:2,sec:'bio',presenter:"Antonio Castro",inst:"Lorain County CC",title:"CCR5 inhibition and microRNA Biomarkers as a Strategy for CTE"},
+  {num:3,sec:'bio',presenter:"Ramita Arampongpun",inst:"CWRU",title:"Automated Mechanical Stretcher for Real-time Cell Expansion (TExM)"},
+  {num:4,sec:'bio',presenter:"Julie Savage",inst:"CWRU",title:"Micro-CT and Immunohistochemical Analysis of the Swine Carotid Sinus Nerve"},
+  {num:5,sec:'bio',presenter:"Myxie Tana Rogado",inst:"CWRU",title:"Spectroscopic Characterization of Oligonucleotide-Loaded Lipid Nanoparticles"},
+  {num:6,sec:'bio',presenter:"Anshuman Mohapatra",inst:"CWRU",title:"PEG-Induced Phase Separation and Anomalous FRET Response"},
+  {num:7,sec:'bio',presenter:"Lydia Gibson",inst:"Kent State",title:"Continuous Fluorescence Microphotolysis of Stressed Cells"},
+  {num:8,sec:'bio',presenter:"Sarraino, Dzmelyk, Axford",inst:"Lorain County CC",title:"Purification and Characterization of Novel Hydrolases"},
+  {num:9,sec:'bio',presenter:"Mohammed, Asi, Mohamed",inst:"Cleveland State",title:"Purification of Methanococcus Jannaschii Dihydroorotase"},
+  {num:10,sec:'bio',presenter:"Janan Alfehaid",inst:"Kent State",title:"Accessibility of Telomeric Overhangs to Stabilizing Small-Molecule Ligands"},
+  {num:11,sec:'bio',presenter:"Tharushi Ambagaspitiya",inst:"CWRU",title:"Photophysical Evaluation of Lanthanide Binding in Lanmodulin-inspired Peptides"},
+  {num:12,sec:'bio',presenter:"Shahrzad Dehgani",inst:"U. of Akron 🎯",title:"Microscopic Investigation of Structural Whiteness in Calopteryx maculata"},
+  {num:13,sec:'bio',presenter:"Ie'Jana Woodley",inst:"Kent State",title:"Preservation of Magnetofossils in Ancient Marine Sediments"},
+  {num:14,sec:'bio',presenter:"Yeshvir Yadav",inst:"Kent State",title:"Multi-state Photoluminescence in Red Carbon Dots"},
+  {num:15,sec:'bio',presenter:"Aftab Mollah",inst:"Kent State",title:"Targeted Delivery of Peptide Nano-drugs in Cancer Cell Therapy"},
+  {num:16,sec:'phys',presenter:"Tae Kyong John Kim",inst:"CWRU",title:"TOF-SIMS Imaging for BODIPY-Labeled Fibronectin Surface Gradients"},
+  {num:17,sec:'phys',presenter:"Solomon Atta",inst:"Youngstown State 🎯",title:"Spray Pyrolytic Deposition of CdTe-Based Thin Films"},
+  {num:18,sec:'phys',presenter:"Sandra Boakye",inst:"Youngstown State 🎯",title:"Porous PMMA Coatings as Separator in Liquid Junction Photovoltaic Thread"},
+  {num:19,sec:'phys',presenter:"Samuel Snowden",inst:"Lorain County CC",title:"Low-Frequency Radio Search for the π/2 Pulsar"},
+  {num:20,sec:'phys',presenter:"Kayla Poling",inst:"CWRU",title:"Anion-Driven Thermodynamic Properties of Choline Halide-Based Deep Eutectic Solvents"},
+  {num:21,sec:'phys',presenter:"Kaavya Girdhar",inst:"CWRU",title:"Fatigue Behavior and Defect-Driven Failure in AM Metal Alloys"},
+  {num:22,sec:'phys',presenter:"Cindy Xu",inst:"CWRU",title:"Visual Consistency of Printed Circuits for a Smart Prosthetic Liner"},
+  {num:23,sec:'phys',presenter:"Joel Linebach",inst:"CWRU",title:"Fibrillar Structure Development in Polypropylene via Multilayer Coextrusion"},
+  {num:24,sec:'phys',presenter:"Aydin Ulus",inst:"Youngstown State 🎯",title:"Jet Impingement Heat Transfer on a Plain Surface"},
+  {num:25,sec:'phys',presenter:"Tayseera Pillane",inst:"CWRU",title:"Flexible Sensor for a Smart Prosthetic Liner"},
+  {num:26,sec:'phys',presenter:"Shazia Deokarran",inst:"Lorain County CC",title:"21-cm Astronomy in a High RFI Environment"},
+  {num:27,sec:'phys',presenter:"Samuel Nyarko Osei",inst:"Cleveland State",title:"Computational Modeling of Microfluidic Emulsifying Devices"},
+];
+
+function renderPosters(list) {
+  document.getElementById('bioPosters').innerHTML = list.filter(p=>p.sec==='bio').map(p=>`
+    <div class="poster-card">
+      <div class="poster-num">#${p.num}</div>
+      <div><div class="poster-title">${p.title}</div><div class="poster-inst">${p.presenter} · ${p.inst}</div></div>
+    </div>`).join('');
+  document.getElementById('physPosters').innerHTML = list.filter(p=>p.sec==='phys').map(p=>`
+    <div class="poster-card">
+      <div class="poster-num">#${p.num}</div>
+      <div><div class="poster-title">${p.title}</div><div class="poster-inst">${p.presenter} · ${p.inst}</div></div>
+    </div>`).join('');
+}
+renderPosters(POSTERS);
+function filterPosters(q) {
+  const f = q.toLowerCase();
+  const filtered = POSTERS.filter(p => (p.title+p.presenter+p.inst).toLowerCase().includes(f));
+  renderPosters(filtered);
+}
+
+// ── NOTES ──
+let notes = JSON.parse(localStorage.getItem('msno26_notes') || '[]');
+function saveNote() {
+  const who = document.getElementById('note-who').value.trim();
+  const text = document.getElementById('note-text').value.trim();
+  const followup = document.getElementById('note-followup').value;
+  if (!who || !text) { alert('Please fill in both fields.'); return; }
+  const note = { who, text, followup, ts: new Date().toLocaleTimeString() };
+  notes.unshift(note);
+  localStorage.setItem('msno26_notes', JSON.stringify(notes));
+  document.getElementById('note-who').value = '';
+  document.getElementById('note-text').value = '';
+  renderNotes();
+}
+function renderNotes() {
+  const el = document.getElementById('notesList');
+  if (!notes.length) { el.innerHTML = '<div style="color:var(--gray4);font-size:13px;text-align:center;padding:20px;">No notes yet — start capturing!</div>'; return; }
+  el.innerHTML = notes.map((n,i) => `
+    <div class="note-card ${n.followup!=='no'?'followup':''}">
+      <div style="display:flex;justify-content:space-between;">
+        <div class="note-who">${n.who}</div>
+        <div class="note-when">${n.ts}</div>
+      </div>
+      <div class="note-text">${n.text}</div>
+      ${n.followup!=='no' ? `<div class="note-tag">⚡ Follow-up: ${n.followup==='urgent'?'URGENT':'After conference'}</div>` : ''}
+    </div>`).join('');
+}
+renderNotes();
+
+// ── AI CHAT ──
+const SYSTEM = `You are a smart field assistant for a sales/business development professional attending the MSNO 68th Annual May Conference on May 20, 2026 at John Carroll University, Dolan Science Center, University Heights, OH.
+
+CONFERENCE DATA:
+- Keynote: Julianna Ly (Cleveland Museum of Art) — "Beneath the Brushstrokes: Paintings with Microscopy & Spectroscopy Technologies"
+- Session I (9:50am–10:40am): IA in E130, IB in E134, IC in E138
+- Session II (2:15pm–3:05pm): IIA in E130, IIB in E134, IIC in E138
+- Session III (3:45pm–4:10pm): IIIA in E130, IIIB in E134, IIIC in E138
+- Poster Session: 12:45–2:00pm, 2nd Floor Hallway (27 posters)
+- Reception: 4:40–6:30pm, Muldoon Atrium
+
+CRM OPEN OPPORTUNITIES (all in Ohio, conference attendees):
+1. NASA-Glenn Research Center | OPP 214764 | Helios 5 CX | $1,704,095 | Close Q3-2026 | AM: Tim Sadowski (TS) | Contacts: Laura Wilson (MSNO President), Allison Christy (speaker IA-1), Wayne Jennings (speaker IB-2, retired)
+2. Kent State University | OPP 165513 | Nexsa G2 | $1,120,000 | Close Q4-2026 | AM: TS | Contacts: Min Gao (MSNO Trustee), Gourab Acharjee (IC-2), Emily Zook (IC-3), Courtney Wagner (IIIB-1)
+3. University of Akron–Polymers | OPP 210536 | Axia ChemiSEM LoVac | $294,633 | Q3-2026 | AM: TS | OPP 210787 | Talos F200X G2 | $1,500,000 | Q4-2026 | AM: TS | Contacts: Jack Edwards (IA-3), Shahrzad Dehgani (poster #12)
+4. Cleveland State University | OPP 233742 | Apreo ChemiSEM LoVac | $751,876 | Q3-2026 | AM: TS | Contacts: Miroslav Bogdanovski (MSNO Trustee, IIIB chair), Metin Uz (IIC-1), Olivia Bogna (IIC-2), Narayana Bommidi (student committee)
+5. Youngstown State University | OPP 88643 | Helios 5 PFIB CXe | $1,500,000 | Q4-2026 | AM: TS | Contacts: Adnan Buxamusa (IIIC-1), Solomon Atta (poster #17), Sandra Boakye (poster #18), Aydin Ulus (poster #24)
+6. Walsh University | OPP 163893 | Axia ChemiSEM LoVac | $145,000 | Q3-2026 | AM: TS | Contacts: Mike Dunphy (IC-1)
+7. Cleveland Museum of Natural History | OPP 253271 | Phenom XL G3 | $90,111 | Q4-2026 | AM: TS | (No direct speaker; adjacent to keynote venue)
+8. Lubrizol Corp. | OPP 166981 | Axia ChemiSEM LoVac | $200,000 | Q3-2026 | AM: Tom Annerino (TA) — COMMERCIAL | Contact: Kim Fraser (MSNO President Elect, Session IIIC Chair)
+
+AM RULE: Academic/Government accounts → Tim Sadowski (TS). Commercial accounts → Tom Annerino (TA).
+
+Be concise, actionable, and professional. When suggesting priorities, factor in deal size and closeness. Keep responses short and scannable for mobile use.`;
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if (!q) return;
+  if (!API_KEY) { document.getElementById('keyModal').style.display='flex'; return; }
+  input.value = '';
+  addMsg(q, 'user');
+  const thinkEl = addMsg('Thinking…', 'ai thinking');
+  try {
+    const notesCtx = notes.length ? '\n\nUSER NOTES FROM TODAY:\n' + notes.map(n=>`- ${n.who}: ${n.text}${n.followup!=='no'?' [FOLLOW-UP]':''}`).join('\n') : '';
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 600, system: SYSTEM + notesCtx, messages: chatHistory.concat([{role:'user',content:q}]) })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Error — check your API key.';
+    thinkEl.textContent = reply;
+    thinkEl.classList.remove('thinking');
+    chatHistory.push({role:'user',content:q}, {role:'assistant',content:reply});
+    if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+  } catch(e) { thinkEl.textContent = 'Network error. Check your connection.'; thinkEl.classList.remove('thinking'); }
+}
+let chatHistory = [];
+function addMsg(text, cls) {
+  const msgs = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+function quickPrompt(text) {
+  showTab('ai');
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+</script>
+</body>
+</html>
