@@ -29,7 +29,7 @@
     --radius-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--gray2); color: var(--text); min-height: 100vh; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--gray2); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
 
   /* ── TOP BAR ── */
   .topbar { background: var(--navy); color: white; padding: 14px 16px 10px; position: sticky; top: 0; z-index: 100; }
@@ -41,8 +41,9 @@
   /* ── NAV TABS ── */
   .nav { display: flex; background: var(--navy2); padding: 0 4px; border-bottom: 1px solid rgba(255,255,255,0.08); overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
-  .nav button { flex-shrink: 0; background: none; border: none; color: #93b4d4; font-size: 12px; font-weight: 600; padding: 9px 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: .3px; text-transform: uppercase; }
+  .nav button { flex-shrink: 0; background: none; border: none; color: #93b4d4; font-size: 12px; font-weight: 600; padding: 9px 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: .3px; text-transform: uppercase; position: relative; }
   .nav button.active { color: white; border-bottom-color: var(--teal); }
+  .nav-badge { position: absolute; top: 5px; right: 6px; background: var(--gold); color: white; font-size: 9px; font-weight: 700; border-radius: 10px; padding: 1px 5px; min-width: 16px; text-align: center; }
 
   /* ── CONTENT ── */
   .content { padding: 12px; max-width: 680px; margin: 0 auto; }
@@ -58,6 +59,9 @@
   .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .card-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.3; }
   .card-sub { font-size: 12px; color: var(--gray5); margin-top: 2px; }
+  .card-tappable { cursor: pointer; transition: box-shadow .15s; }
+  .card-tappable:active { box-shadow: 0 4px 20px rgba(13,148,136,0.2); }
+  .card-tap-hint { font-size: 10px; color: var(--teal); text-align: right; margin-top: 6px; font-weight: 600; }
 
   /* ── BADGES ── */
   .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: .4px; text-transform: uppercase; }
@@ -67,6 +71,9 @@
   .badge-gov { background: #ede9fe; color: #5b21b6; }
   .badge-acad { background: var(--teal-light); color: #0f766e; }
   .badge-comm { background: var(--gold-light); color: #92400e; }
+  .badge-hot { background: #fee2e2; color: #991b1b; }
+  .badge-warm { background: #fef3c7; color: #92400e; }
+  .badge-cold { background: #dbeafe; color: #1e40af; }
 
   /* ── OPP ROWS ── */
   .opp-row { background: var(--gray1); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 6px; border-left: 3px solid var(--teal); }
@@ -77,7 +84,8 @@
   .opp-rev { font-size: 13px; font-weight: 700; color: var(--green); }
 
   /* ── PEOPLE LIST ── */
-  .person-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--gray1); border: 1px solid var(--gray3); border-radius: 20px; padding: 4px 10px; font-size: 12px; color: var(--text2); margin: 3px 3px 3px 0; }
+  .person-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--gray1); border: 1px solid var(--gray3); border-radius: 20px; padding: 4px 10px; font-size: 12px; color: var(--text2); margin: 3px 3px 3px 0; cursor: pointer; transition: background .15s; }
+  .person-pill:active { background: var(--teal-light); }
   .person-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
 
   /* ── SCHEDULE ── */
@@ -92,18 +100,22 @@
   /* ── NOTES ── */
   .notes-form { background: var(--white); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
   .notes-form label { font-size: 12px; font-weight: 600; color: var(--navy); display: block; margin-bottom: 5px; }
-  .notes-form select, .notes-form textarea, .notes-form input { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 14px; color: var(--text); background: var(--gray1); margin-bottom: 10px; font-family: inherit; }
+  .notes-form select, .notes-form textarea, .notes-form input[type="text"] { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 14px; color: var(--text); background: var(--gray1); margin-bottom: 10px; font-family: inherit; }
   .notes-form textarea { min-height: 80px; resize: vertical; }
   .btn { background: var(--teal); color: white; border: none; border-radius: var(--radius-sm); padding: 11px 20px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
   .btn:active { opacity: .85; }
   .btn-ghost { background: none; border: 1px solid var(--gray3); color: var(--gray5); }
+  .btn-sm { font-size: 12px; padding: 7px 14px; width: auto; }
 
-  .note-card { background: var(--white); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); border-left: 4px solid var(--teal); }
+  .note-card { background: var(--white); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); border-left: 4px solid var(--teal); position: relative; }
   .note-card.followup { border-left-color: var(--gold); }
+  .note-card.urgent { border-left-color: var(--red); }
   .note-who { font-size: 13px; font-weight: 700; color: var(--navy); }
   .note-when { font-size: 10px; color: var(--gray4); margin-top: 1px; }
   .note-text { font-size: 13px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
   .note-tag { font-size: 10px; font-weight: 700; background: var(--gold-light); color: #92400e; padding: 2px 7px; border-radius: 10px; margin-top: 6px; display: inline-block; }
+  .note-tag.urgent { background: var(--red-light); color: #991b1b; }
+  .note-del { position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--gray4); font-size: 16px; cursor: pointer; padding: 4px; }
 
   /* ── AI CHAT ── */
   .chat-wrap { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -137,6 +149,74 @@
   .poster-num { font-size: 13px; font-weight: 700; color: var(--teal); min-width: 24px; }
   .poster-title { font-size: 13px; color: var(--text); line-height: 1.4; }
   .poster-inst { font-size: 11px; color: var(--gray5); margin-top: 2px; }
+
+  /* ── BOTTOM SHEET ── */
+  .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; display: none; }
+  .sheet-overlay.open { display: block; }
+  .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-radius: 20px 20px 0 0; max-height: 85vh; overflow-y: auto; z-index: 301; transform: translateY(100%); transition: transform .3s cubic-bezier(.32,.72,0,1); max-width: 680px; margin: 0 auto; }
+  .bottom-sheet.open { transform: translateY(0); }
+  .sheet-handle { width: 40px; height: 4px; background: var(--gray3); border-radius: 2px; margin: 12px auto 8px; }
+  .sheet-header { padding: 4px 16px 12px; border-bottom: 1px solid var(--gray3); }
+  .sheet-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .sheet-sub { font-size: 12px; color: var(--gray5); margin-top: 2px; }
+  .sheet-body { padding: 14px 16px 24px; }
+  .sheet-close { float: right; background: none; border: none; font-size: 20px; color: var(--gray4); cursor: pointer; margin-top: -2px; }
+
+  /* ── ACCOUNT DETAIL FIELDS ── */
+  .field-group { margin-bottom: 14px; }
+  .field-label { font-size: 11px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 5px; }
+  .field-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .field-pill { border: 2px solid var(--gray3); border-radius: 20px; padding: 5px 14px; font-size: 13px; cursor: pointer; background: white; font-weight: 600; color: var(--gray5); transition: all .15s; }
+  .field-pill.active-hot { border-color: var(--red); background: var(--red-light); color: #991b1b; }
+  .field-pill.active-warm { border-color: var(--gold); background: var(--gold-light); color: #92400e; }
+  .field-pill.active-cold { border-color: #93c5fd; background: #dbeafe; color: #1e40af; }
+  .field-text { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 14px; font-family: inherit; background: var(--gray1); }
+  .acct-notes-list { max-height: 200px; overflow-y: auto; }
+
+  /* ── MINI CONTACT MODAL ── */
+  .mini-modal { position: fixed; inset: 0; display: none; align-items: flex-end; justify-content: center; z-index: 400; padding: 16px; }
+  .mini-modal.open { display: flex; }
+  .mini-modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 399; }
+  .mini-card { background: white; border-radius: var(--radius); padding: 16px; width: 100%; max-width: 400px; z-index: 401; box-shadow: 0 8px 40px rgba(0,0,0,.2); }
+  .mini-name { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .mini-inst { font-size: 13px; color: var(--gray5); margin-top: 2px; }
+  .mini-role { font-size: 12px; color: var(--teal); margin-top: 4px; font-weight: 600; }
+  .mini-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .mini-btn { flex: 1; padding: 10px; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .mini-btn-note { background: var(--teal); color: white; }
+  .mini-btn-close { background: var(--gray2); color: var(--gray5); }
+  .mini-prev-notes { margin-top: 12px; border-top: 1px solid var(--gray3); padding-top: 10px; }
+
+  /* ── FAB ── */
+  .fab { position: fixed; bottom: 20px; right: 20px; z-index: 150; width: 56px; height: 56px; border-radius: 50%; background: var(--navy); border: none; color: white; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(15,30,60,.35); display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+  .fab:active { transform: scale(.92); }
+  .fab-badge { position: absolute; top: -4px; right: -4px; background: var(--gold); color: white; font-size: 10px; font-weight: 700; border-radius: 10px; padding: 2px 5px; min-width: 18px; text-align: center; display: none; }
+
+  /* ── QUICK CAPTURE MODAL ── */
+  .qcap-modal { position: fixed; inset: 0; z-index: 350; display: none; align-items: flex-end; padding: 0; }
+  .qcap-modal.open { display: flex; }
+  .qcap-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 349; }
+  .qcap-sheet { background: white; border-radius: 20px 20px 0 0; width: 100%; max-width: 680px; margin: 0 auto; padding: 16px 16px 32px; z-index: 351; }
+  .qcap-handle { width: 40px; height: 4px; background: var(--gray3); border-radius: 2px; margin: 0 auto 14px; }
+  .qcap-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .autocomplete-wrap { position: relative; }
+  .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--gray3); border-radius: var(--radius-sm); max-height: 160px; overflow-y: auto; z-index: 10; box-shadow: var(--shadow); }
+  .autocomplete-item { padding: 9px 12px; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--gray3); }
+  .autocomplete-item:last-child { border-bottom: none; }
+  .autocomplete-item:active { background: var(--gray1); }
+  .qcap-textarea { width: 100%; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 10px; font-size: 14px; font-family: inherit; min-height: 70px; background: var(--gray1); margin: 10px 0; resize: none; }
+  .qcap-row { display: flex; gap: 8px; align-items: center; }
+  .qcap-select { flex: 1; border: 1px solid var(--gray3); border-radius: var(--radius-sm); padding: 9px; font-size: 13px; background: var(--gray1); font-family: inherit; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: white; font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: 20px; z-index: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── SCAN CARD ── */
+  .scan-area { border: 2px dashed var(--teal); border-radius: var(--radius); padding: 20px; text-align: center; margin-bottom: 12px; cursor: pointer; background: var(--teal-light); }
+  .scan-area-label { font-size: 14px; color: var(--teal); font-weight: 600; }
+  .scan-result { background: var(--gray1); border-radius: var(--radius-sm); padding: 12px; margin-top: 10px; font-size: 13px; line-height: 1.7; border: 1px solid var(--gray3); }
+  #cardFileInput { display: none; }
 </style>
 </head>
 <body>
@@ -145,9 +225,9 @@
 <div class="modal-bg" id="keyModal">
   <div class="modal">
     <h2>🔑 API Key Required</h2>
-    <p>Enter your Anthropic API key to enable the AI assistant. Your key is stored only in this browser session and never sent anywhere except Anthropic's API.</p>
+    <p>Enter your Anthropic API key to enable the AI assistant and business card scanner. Your key is stored only in this browser session and never sent anywhere except Anthropic's API.</p>
     <input type="password" id="keyInput" placeholder="sk-ant-api03-..." />
-    <button class="btn" onclick="saveKey()">Save & Continue</button>
+    <button class="btn" onclick="saveKey()">Save &amp; Continue</button>
   </div>
 </div>
 
@@ -168,7 +248,7 @@
   <button onclick="showTab('schedule')">Schedule</button>
   <button onclick="showTab('people')">People</button>
   <button onclick="showTab('posters')">Posters</button>
-  <button onclick="showTab('notes')">My Notes</button>
+  <button onclick="showTab('notes')" id="notesTabBtn">My Notes</button>
   <button onclick="showTab('ai')">AI Assistant</button>
 </div>
 
@@ -184,11 +264,11 @@
   <div class="section-head">🟢 All Open Opportunities — Conference Accounts</div>
 
   <!-- NASA Glenn -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('nasa')">
     <div class="card-header">
       <div>
         <div class="card-title">NASA – Glenn Research Center</div>
-        <div class="card-sub">Governmental · <span class="badge badge-gov">Gov</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Governmental · <span class="badge badge-gov">Gov</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-nasa"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -202,18 +282,19 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Laura Wilson · MSNO President, Session IIA Chair</span>
-      <span class="person-pill"><span class="person-dot"></span>Allison Christy · Speaker IA-1</span>
-      <span class="person-pill"><span class="person-dot" style="background:#94a3b8"></span>Wayne Jennings · Speaker IB-2 (Retired)</span>
+      <span class="person-pill" onclick="openContactModal('Laura Wilson','NASA-Glenn 🎯','MSNO President, Session IIA Chair',event)"><span class="person-dot"></span>Laura Wilson · MSNO President</span>
+      <span class="person-pill" onclick="openContactModal('Allison Christy','NASA-Glenn 🎯','Speaker IA-1',event)"><span class="person-dot"></span>Allison Christy · Speaker IA-1</span>
+      <span class="person-pill" onclick="openContactModal('Wayne Jennings','Retired NASA-Glenn 🎯','Speaker IB-2 (Retired)',event)"><span class="person-dot" style="background:#94a3b8"></span>Wayne Jennings · IB-2 (Retired)</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Kent State -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('kent')">
     <div class="card-header">
       <div>
         <div class="card-title">Kent State University</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-kent"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -227,19 +308,20 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Min Gao · MSNO Trustee, Planning Committee</span>
-      <span class="person-pill"><span class="person-dot"></span>Gourab Acharjee · Speaker IC-2</span>
-      <span class="person-pill"><span class="person-dot"></span>Emily Zook · Speaker IC-3</span>
-      <span class="person-pill"><span class="person-dot"></span>Courtney Wagner · Speaker IIIB-1</span>
+      <span class="person-pill" onclick="openContactModal('Min Gao','Kent State 🎯','MSNO Trustee, Technical Program',event)"><span class="person-dot"></span>Min Gao · MSNO Trustee</span>
+      <span class="person-pill" onclick="openContactModal('Gourab Acharjee','Kent State 🎯','Speaker IC-2',event)"><span class="person-dot"></span>Gourab Acharjee · IC-2</span>
+      <span class="person-pill" onclick="openContactModal('Emily Zook','Kent State 🎯','Speaker IC-3',event)"><span class="person-dot"></span>Emily Zook · IC-3</span>
+      <span class="person-pill" onclick="openContactModal('Courtney Wagner','Kent State 🎯','Speaker IIIB-1',event)"><span class="person-dot"></span>Courtney Wagner · IIIB-1</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- University of Akron -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('akron')">
     <div class="card-header">
       <div>
         <div class="card-title">University of Akron – Polymers</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-akron"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -262,17 +344,18 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Jack Edwards · Speaker IA-3</span>
-      <span class="person-pill"><span class="person-dot"></span>Shahrzad Dehgani · Poster #12</span>
+      <span class="person-pill" onclick="openContactModal('Jack Edwards','U. of Akron 🎯','Speaker IA-3',event)"><span class="person-dot"></span>Jack Edwards · IA-3</span>
+      <span class="person-pill" onclick="openContactModal('Shahrzad Dehgani','U. of Akron 🎯','Poster #12',event)"><span class="person-dot"></span>Shahrzad Dehgani · Poster #12</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Cleveland State -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('csu')">
     <div class="card-header">
       <div>
         <div class="card-title">Cleveland State University</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-csu"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -286,19 +369,20 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Miroslav Bogdanovski · MSNO Trustee, Session IIIB Chair</span>
-      <span class="person-pill"><span class="person-dot"></span>Metin Uz · Speaker IIC-1</span>
-      <span class="person-pill"><span class="person-dot"></span>Olivia Bogna · Speaker IIC-2</span>
-      <span class="person-pill"><span class="person-dot"></span>Narayana Bommidi · Student Committee</span>
+      <span class="person-pill" onclick="openContactModal('Miroslav Bogdanovski','Cleveland State 🎯','MSNO Trustee, Session IIIB Chair',event)"><span class="person-dot"></span>Miroslav Bogdanovski · Trustee</span>
+      <span class="person-pill" onclick="openContactModal('Metin Uz','Cleveland State 🎯','Speaker IIC-1',event)"><span class="person-dot"></span>Metin Uz · IIC-1</span>
+      <span class="person-pill" onclick="openContactModal('Olivia Bogna','Cleveland State 🎯','Speaker IIC-2',event)"><span class="person-dot"></span>Olivia Bogna · IIC-2</span>
+      <span class="person-pill" onclick="openContactModal('Narayana Bommidi','Cleveland State 🎯','MSNO Student Committee',event)"><span class="person-dot"></span>Narayana Bommidi · Student</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Youngstown State -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('ysu')">
     <div class="card-header">
       <div>
         <div class="card-title">Youngstown State University</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-ysu"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -312,19 +396,20 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Adnan Buxamusa · Speaker IIIC-1</span>
-      <span class="person-pill"><span class="person-dot"></span>Solomon Atta · Poster #17</span>
-      <span class="person-pill"><span class="person-dot"></span>Sandra Boakye · Poster #18</span>
-      <span class="person-pill"><span class="person-dot"></span>Aydin Ulus · Poster #24</span>
+      <span class="person-pill" onclick="openContactModal('Adnan Buxamusa','Youngstown State 🎯','Speaker IIIC-1',event)"><span class="person-dot"></span>Adnan Buxamusa · IIIC-1</span>
+      <span class="person-pill" onclick="openContactModal('Solomon Atta','Youngstown State 🎯','Poster #17',event)"><span class="person-dot"></span>Solomon Atta · Poster #17</span>
+      <span class="person-pill" onclick="openContactModal('Sandra Boakye','Youngstown State 🎯','Poster #18',event)"><span class="person-dot"></span>Sandra Boakye · Poster #18</span>
+      <span class="person-pill" onclick="openContactModal('Aydin Ulus','Youngstown State 🎯','Poster #24',event)"><span class="person-dot"></span>Aydin Ulus · Poster #24</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Walsh -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('walsh')">
     <div class="card-header">
       <div>
         <div class="card-title">Walsh University</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-walsh"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -338,16 +423,17 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot"></span>Mike Dunphy · Speaker IC-1</span>
+      <span class="person-pill" onclick="openContactModal('Mike Dunphy','Walsh University 🎯','Speaker IC-1',event)"><span class="person-dot"></span>Mike Dunphy · IC-1</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Cleveland Museum of Natural History -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('cmnh')">
     <div class="card-header">
       <div>
         <div class="card-title">Cleveland Museum of Natural History</div>
-        <div class="card-sub">Academic · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span></div>
+        <div class="card-sub">Non-profit · <span class="badge badge-acad">Acad</span> <span class="badge badge-ts">TS · Tim Sadowski</span> <span id="acct-badge-cmnh"></span></div>
       </div>
     </div>
     <div class="opp-row">
@@ -359,18 +445,18 @@
         <span>Close: 2026 Q4</span>
       </div>
     </div>
-    <div class="section-head" style="font-size:11px;margin:8px 0 5px">Note</div>
-    <div style="font-size:12px;color:var(--gray5);background:var(--gray1);border-radius:8px;padding:8px 10px;">
+    <div style="font-size:12px;color:var(--gray5);background:var(--gray1);border-radius:8px;padding:8px 10px;margin-top:6px;">
       Adjacent to keynote speaker Julianna Ly (Cleveland Museum of Art) — potential networking touchpoint.
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 
   <!-- Lubrizol — TA -->
-  <div class="card">
+  <div class="card card-tappable" onclick="openAccountSheet('lubrizol')">
     <div class="card-header">
       <div>
         <div class="card-title">Lubrizol Corp. (Wickliffe, OH)</div>
-        <div class="card-sub">Commercial · <span class="badge badge-comm">Comm</span> <span class="badge badge-ta">TA · Tom Annerino</span></div>
+        <div class="card-sub">Commercial · <span class="badge badge-comm">Comm</span> <span class="badge badge-ta">TA · Tom Annerino</span> <span id="acct-badge-lubrizol"></span></div>
       </div>
     </div>
     <div class="opp-row comm">
@@ -384,8 +470,9 @@
     </div>
     <div class="section-head" style="font-size:11px;margin:8px 0 5px">Conference Contacts</div>
     <div>
-      <span class="person-pill"><span class="person-dot" style="background:var(--gold)"></span>Kim Fraser · MSNO President Elect, Session IIIC Chair</span>
+      <span class="person-pill" onclick="openContactModal('Kim Fraser','Lubrizol 🎯','MSNO President Elect, Session IIIC Chair',event)"><span class="person-dot" style="background:var(--gold)"></span>Kim Fraser · MSNO President Elect</span>
     </div>
+    <div class="card-tap-hint">Tap for details &amp; notes ›</div>
   </div>
 </div>
 
@@ -397,12 +484,10 @@
   </div>
   <div class="sched-block">
     <div class="sched-time">8:30 am — Donahue Auditorium</div>
-    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Opening Remarks & MSNO 60th Birthday</div><div class="sched-speaker">Brian Perry · Laura Wilson · Mike Nichols</div></div></div>
-    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Keynote — "Beneath the Brushstrokes: Paintings with Microscopy & Spectroscopy"</div><div class="sched-speaker">Julianna Ly, Cleveland Museum of Art</div></div></div>
+    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Opening Remarks &amp; MSNO 60th Birthday</div><div class="sched-speaker">Brian Perry · Laura Wilson · Mike Nichols</div></div></div>
+    <div class="sched-item"><div class="sched-room">Plenary</div><div><div class="sched-title">Keynote — "Beneath the Brushstrokes: Paintings with Microscopy &amp; Spectroscopy"</div><div class="sched-speaker">Julianna Ly, Cleveland Museum of Art</div></div></div>
   </div>
-  <div class="sched-block">
-    <div class="sched-time">9:35 am</div><div class="sched-break">Break 15 min — Muldoon Atrium</div>
-  </div>
+  <div class="sched-block"><div class="sched-time">9:35 am</div><div class="sched-break">Break 15 min — Muldoon Atrium</div></div>
   <div class="sched-block">
     <div class="sched-time">9:50 am — Session I (parallel)</div>
     <div class="sched-item"><div class="sched-room">E130 IA</div><div><div class="sched-title">IA-1 · Evaluating Crystallinity in Thermoplastic Composites</div><div class="sched-speaker">Allison Christy, NASA-Glenn 🎯</div></div></div>
@@ -412,7 +497,7 @@
   <div class="sched-block">
     <div class="sched-time">10:15 am — Session I (cont.)</div>
     <div class="sched-item"><div class="sched-room">E130 IA</div><div><div class="sched-title">IA-2 · Cellpose for Myelinated Axon Segmentation</div><div class="sched-speaker">Talya Jeter, CWRU</div></div></div>
-    <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-2 · ToF-SIMS Spectral Interpretation & Modeling</div><div class="sched-speaker">Wayne Jennings, Retired NASA-Glenn 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-2 · ToF-SIMS Spectral Interpretation &amp; Modeling</div><div class="sched-speaker">Wayne Jennings, Retired NASA-Glenn 🎯</div></div></div>
     <div class="sched-item"><div class="sched-room">E138 IC</div><div><div class="sched-title">IC-2 · Shape Commensurability in Chirality Transfer</div><div class="sched-speaker">Gourab Acharjee, Kent State 🎯</div></div></div>
   </div>
   <div class="sched-block">
@@ -421,19 +506,13 @@
     <div class="sched-item"><div class="sched-room">E134 IB</div><div><div class="sched-title">IB-3 · Si-C Hybrid Carbon Quantum Dots</div><div class="sched-speaker">Hemal Weerasinghe, CWRU</div></div></div>
     <div class="sched-item"><div class="sched-room">E138 IC</div><div><div class="sched-title">IC-3 · Protein-Bound Water Loss following Long-Term Stress</div><div class="sched-speaker">Emily Zook, Kent State 🎯</div></div></div>
   </div>
-  <div class="sched-block">
-    <div class="sched-time">11:05 am</div><div class="sched-break">Break 20 min — Muldoon Atrium</div>
-  </div>
+  <div class="sched-block"><div class="sched-time">11:05 am</div><div class="sched-break">Break 20 min — Muldoon Atrium</div></div>
   <div class="sched-block">
     <div class="sched-time">11:25 am — Donahue Auditorium</div>
     <div class="sched-item"><div class="sched-room">🏆 Award</div><div><div class="sched-title">Yeager Award — Automated EIS Characterization for Autonomous Laboratories</div><div class="sched-speaker">Lilly Cooper, CWRU</div></div></div>
   </div>
-  <div class="sched-block">
-    <div class="sched-time">12:00 pm</div><div class="sched-break">Lunch — O'Connell Reading Room</div>
-  </div>
-  <div class="sched-block">
-    <div class="sched-time">12:45–2:00 pm</div><div class="sched-break">Poster Session — 2nd Floor Hallway</div>
-  </div>
+  <div class="sched-block"><div class="sched-time">12:00 pm</div><div class="sched-break">Lunch — O'Connell Reading Room</div></div>
+  <div class="sched-block"><div class="sched-time">12:45–2:00 pm</div><div class="sched-break">Poster Session — 2nd Floor Hallway</div></div>
   <div class="sched-block">
     <div class="sched-time">2:15 pm — Session II (parallel)</div>
     <div class="sched-item"><div class="sched-room">E130 IIA</div><div><div class="sched-title">IIA-1 · Digital Twin of Additive Manufacturing</div><div class="sched-speaker">Tony Rollet, Carnegie Mellon</div></div></div>
@@ -444,7 +523,7 @@
     <div class="sched-time">2:40 pm — Session II (cont.)</div>
     <div class="sched-item"><div class="sched-room">E130 IIA</div><div><div class="sched-title">IIA-2 · Fluorescence Sensing of Anodic Corrosion in AM Stainless Steel</div><div class="sched-speaker">Hongchu Li, CWRU</div></div></div>
     <div class="sched-item"><div class="sched-room">E134 IIB</div><div><div class="sched-title">IIB-2 · Kinetics of Selenate Reduction via Cu on Au Electrodes</div><div class="sched-speaker">Saurabh Pathak, CWRU</div></div></div>
-    <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-2 · Moon Landings to Defunded Labs: Communication & Outreach</div><div class="sched-speaker">Olivia Bogna, Cleveland State 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-2 · Moon Landings to Defunded Labs: Communication &amp; Outreach</div><div class="sched-speaker">Olivia Bogna, Cleveland State 🎯</div></div></div>
   </div>
   <div class="sched-block">
     <div class="sched-time">3:05 pm — Session II (cont.)</div>
@@ -452,14 +531,12 @@
     <div class="sched-item"><div class="sched-room">E134 IIB</div><div><div class="sched-title">IIB-3 · Nonideal Hydration in Deep Eutectic Solvents</div><div class="sched-speaker">Aaron Niño Gonzaga, CWRU</div></div></div>
     <div class="sched-item"><div class="sched-room">E138 IIC</div><div><div class="sched-title">IIC-3 · Tensile Expansion Microscopy (TExM)</div><div class="sched-speaker">Danielle Latham, CWRU</div></div></div>
   </div>
-  <div class="sched-block">
-    <div class="sched-time">3:30 pm</div><div class="sched-break">Break 15 min — Muldoon Atrium</div>
-  </div>
+  <div class="sched-block"><div class="sched-time">3:30 pm</div><div class="sched-break">Break 15 min — Muldoon Atrium</div></div>
   <div class="sched-block">
     <div class="sched-time">3:45 pm — Session III (parallel)</div>
-    <div class="sched-item"><div class="sched-room">E130 IIIA</div><div><div class="sched-title">IIIA-1 · Greener Fischer Esterification & Unusual Rearrangements</div><div class="sched-speaker">Mike Nichols, John Carroll</div></div></div>
-    <div class="sched-item"><div class="sched-room">E134 IIIB</div><div><div class="sched-title">IIIB-1 · Magnetism & Microscopy Reveal Magnetite Magnetofossils</div><div class="sched-speaker">Courtney Wagner, Kent State 🎯</div></div></div>
-    <div class="sched-item"><div class="sched-room">E138 IIIC</div><div><div class="sched-title">IIIC-1 · SEM Analysis of PLCC Package & Reflow Soldered Joint</div><div class="sched-speaker">Adnan Buxamusa, Youngstown State 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E130 IIIA</div><div><div class="sched-title">IIIA-1 · Greener Fischer Esterification &amp; Unusual Rearrangements</div><div class="sched-speaker">Mike Nichols, John Carroll</div></div></div>
+    <div class="sched-item"><div class="sched-room">E134 IIIB</div><div><div class="sched-title">IIIB-1 · Magnetism &amp; Microscopy Reveal Magnetite Magnetofossils</div><div class="sched-speaker">Courtney Wagner, Kent State 🎯</div></div></div>
+    <div class="sched-item"><div class="sched-room">E138 IIIC</div><div><div class="sched-title">IIIC-1 · SEM Analysis of PLCC Package &amp; Reflow Soldered Joint</div><div class="sched-speaker">Adnan Buxamusa, Youngstown State 🎯</div></div></div>
   </div>
   <div class="sched-block">
     <div class="sched-time">4:10 pm — Session III (cont.)</div>
@@ -469,7 +546,7 @@
   </div>
   <div class="sched-block">
     <div class="sched-time">4:40–6:30 pm — Muldoon Atrium</div>
-    <div class="sched-item"><div class="sched-room">🥂 Reception</div><div><div class="sched-title">TRI-C Youth Tech Program · Bell Award · Best Student Poster Awards · MSNO Student & Paper Awards · Closing Comments</div><div class="sched-speaker">Chair: Brian Perry, ParkerLORD</div></div></div>
+    <div class="sched-item"><div class="sched-room">🥂 Reception</div><div><div class="sched-title">TRI-C Youth Tech Program · Bell Award · Best Student Poster Awards · MSNO Student &amp; Paper Awards · Closing Comments</div><div class="sched-speaker">Chair: Brian Perry, ParkerLORD</div></div></div>
   </div>
   <div style="font-size:11px;color:var(--gray4);text-align:center;padding:8px 0 4px;">🎯 = Account with open CRM opportunity</div>
 </div>
@@ -493,7 +570,10 @@
 <div class="content hidden" id="tab-notes">
   <div class="notes-form">
     <label>Person / Account</label>
-    <input type="text" id="note-who" placeholder="e.g. Min Gao, Kent State" />
+    <div class="autocomplete-wrap">
+      <input type="text" id="note-who" placeholder="e.g. Min Gao, Kent State" oninput="acSearch(this.value,'note-who-list')" autocomplete="off" />
+      <div class="autocomplete-list hidden" id="note-who-list"></div>
+    </div>
     <label>Note</label>
     <textarea id="note-text" placeholder="What did you discuss? Any commitments made?"></textarea>
     <label>Follow-up needed?</label>
@@ -504,7 +584,25 @@
     </select>
     <button class="btn" onclick="saveNote()">Save Note</button>
   </div>
-  <div class="section-head">Saved Notes</div>
+
+  <!-- Business Card Scanner -->
+  <div class="section-head">📷 Business Card Scanner</div>
+  <div class="card">
+    <div class="scan-area" onclick="document.getElementById('cardFileInput').click()">
+      <div style="font-size:32px;margin-bottom:6px;">📸</div>
+      <div class="scan-area-label">Tap to take photo or choose image</div>
+      <div style="font-size:11px;color:var(--teal);margin-top:4px;">AI extracts name, title, company, email &amp; phone</div>
+    </div>
+    <input type="file" id="cardFileInput" accept="image/*" capture="environment" onchange="scanCard(this)" />
+    <div id="scanStatus" class="hidden" style="font-size:13px;color:var(--gray5);text-align:center;padding:8px;">Scanning card with AI…</div>
+    <div id="scanResult" class="hidden scan-result"></div>
+    <div id="scanActions" class="hidden" style="margin-top:10px;display:flex;gap:8px;">
+      <button class="btn btn-sm" onclick="fillNoteFromScan()" style="flex:1;">➕ Add to Note</button>
+      <button class="btn btn-sm btn-ghost" onclick="clearScan()" style="flex:1;">✕ Clear</button>
+    </div>
+  </div>
+
+  <div class="section-head">Saved Notes <span id="followupCount" style="color:var(--gold);font-size:11px;"></span></div>
   <div id="notesList"><div style="color:var(--gray4);font-size:13px;text-align:center;padding:20px;">No notes yet — start capturing!</div></div>
 </div>
 
@@ -529,6 +627,87 @@
   </div>
 </div>
 
+<!-- ══════════════════════ BOTTOM SHEET (Account Detail) ══════════════════════ -->
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
+<div class="bottom-sheet" id="accountSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <button class="sheet-close" onclick="closeSheet()">✕</button>
+    <div class="sheet-title" id="sheetTitle">Account Name</div>
+    <div class="sheet-sub" id="sheetSub"></div>
+  </div>
+  <div class="sheet-body">
+    <div class="field-group">
+      <div class="field-label">Interest Level</div>
+      <div class="field-pills" id="interestPills">
+        <button class="field-pill" onclick="setInterest('hot')">🔥 Hot</button>
+        <button class="field-pill" onclick="setInterest('warm')">☀️ Warm</button>
+        <button class="field-pill" onclick="setInterest('cold')">❄️ Cold</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Next Action</div>
+      <input type="text" class="field-text" id="sheetNextAction" placeholder="e.g. Send demo proposal by Friday" />
+    </div>
+    <div class="field-group">
+      <div class="field-label">Follow-up Date</div>
+      <input type="date" class="field-text" id="sheetFollowupDate" />
+    </div>
+    <button class="btn btn-sm" style="width:100%;margin-bottom:16px;" onclick="saveAccountDetail()">💾 Save Account Details</button>
+    <div class="field-label">Account Notes</div>
+    <div id="sheetAccountNotes" class="acct-notes-list" style="margin-bottom:10px;"></div>
+    <button class="btn btn-sm btn-ghost" style="width:100%;" onclick="quickNoteForCurrentAccount()">➕ Add Note for This Account</button>
+  </div>
+</div>
+
+<!-- ══════════════════════ MINI CONTACT MODAL ══════════════════════ -->
+<div class="mini-modal-bg hidden" id="contactModalBg" onclick="closeContactModal()"></div>
+<div class="mini-modal" id="contactModal">
+  <div class="mini-card">
+    <div class="mini-name" id="contactName">Name</div>
+    <div class="mini-inst" id="contactInst">Institution</div>
+    <div class="mini-role" id="contactRole">Role</div>
+    <div class="mini-prev-notes" id="contactPrevNotes"></div>
+    <div class="mini-actions">
+      <button class="mini-btn mini-btn-note" onclick="noteFromContact()">➕ Add Note</button>
+      <button class="mini-btn mini-btn-close" onclick="closeContactModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ QUICK CAPTURE (FAB) ══════════════════════ -->
+<div class="qcap-bg hidden" id="qcapBg" onclick="closeQcap()"></div>
+<div class="qcap-modal" id="qcapModal">
+  <div class="qcap-sheet">
+    <div class="qcap-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div class="qcap-title">⚡ Quick Capture</div>
+      <button onclick="closeQcap()" style="background:none;border:none;font-size:20px;color:var(--gray4);cursor:pointer;">✕</button>
+    </div>
+    <div class="autocomplete-wrap">
+      <input type="text" id="qcap-who" class="search-box" style="margin-bottom:0;" placeholder="Who? (type to search attendees)" oninput="acSearch(this.value,'qcap-who-list')" autocomplete="off" />
+      <div class="autocomplete-list hidden" id="qcap-who-list"></div>
+    </div>
+    <textarea class="qcap-textarea" id="qcap-text" placeholder="Note…"></textarea>
+    <div class="qcap-row">
+      <select class="qcap-select" id="qcap-followup">
+        <option value="no">No follow-up</option>
+        <option value="yes">Follow up after conf</option>
+        <option value="urgent">Urgent — same day</option>
+      </select>
+      <button class="btn" style="width:auto;padding:10px 20px;" onclick="saveQcap()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="openQcap()">✏️
+  <span class="fab-badge" id="fabBadge"></span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
 <script>
 // ── KEY MANAGEMENT ──
 let API_KEY = '';
@@ -538,7 +717,6 @@ function saveKey() {
   API_KEY = k;
   document.getElementById('keyModal').style.display = 'none';
 }
-// Auto-hide modal if key set in URL param
 const urlKey = new URLSearchParams(location.search).get('key');
 if (urlKey) { API_KEY = urlKey; document.getElementById('keyModal').style.display = 'none'; }
 
@@ -550,6 +728,14 @@ function showTab(name) {
   document.querySelectorAll('.nav button').forEach((b, i) => {
     b.classList.toggle('active', ['crm','schedule','people','posters','notes','ai'][i] === name);
   });
+}
+
+// ── TOAST ──
+function showToast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
 }
 
 // ── PEOPLE DATA ──
@@ -607,7 +793,7 @@ const PEOPLE = [
 
 function renderPeople(list) {
   document.getElementById('peopleList').innerHTML = list.map(p => `
-    <div class="card" style="padding:10px 12px;margin-bottom:7px;">
+    <div class="card" style="padding:10px 12px;margin-bottom:7px;cursor:pointer;" onclick="openContactModal('${p.name.replace(/'/g,"\\'")}','${p.inst.replace(/'/g,"\\'")}','${p.role.replace(/'/g,"\\'")}',event)">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div class="card-title" style="font-size:14px;">${p.name}</div>
         ${p.inst.includes('🎯') ? '<span style="font-size:14px;">🎯</span>' : ''}
@@ -621,6 +807,29 @@ function filterPeople(q) {
   const f = q.toLowerCase();
   renderPeople(PEOPLE.filter(p => (p.name+p.inst+p.role).toLowerCase().includes(f)));
 }
+
+// ── AUTOCOMPLETE ──
+function acSearch(val, listId) {
+  const list = document.getElementById(listId);
+  if (!val || val.length < 2) { list.classList.add('hidden'); return; }
+  const f = val.toLowerCase();
+  const matches = PEOPLE.filter(p => (p.name+' '+p.inst).toLowerCase().includes(f)).slice(0, 8);
+  if (!matches.length) { list.classList.add('hidden'); return; }
+  const inputId = listId === 'note-who-list' ? 'note-who' : 'qcap-who';
+  list.innerHTML = matches.map(p =>
+    `<div class="autocomplete-item" onclick="selectAc('${p.name.replace(/'/g,"\\'")} (${p.inst.replace(' 🎯','').replace(/'/g,"\\'")})', '${inputId}', '${listId}')">${p.name} <span style="color:var(--gray4)">${p.inst.replace(' 🎯','')}</span></div>`
+  ).join('');
+  list.classList.remove('hidden');
+}
+function selectAc(val, inputId, listId) {
+  document.getElementById(inputId).value = val;
+  document.getElementById(listId).classList.add('hidden');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.autocomplete-wrap')) {
+    document.querySelectorAll('.autocomplete-list').forEach(l => l.classList.add('hidden'));
+  }
+});
 
 // ── POSTERS ──
 const POSTERS = [
@@ -652,7 +861,6 @@ const POSTERS = [
   {num:26,sec:'phys',presenter:"Shazia Deokarran",inst:"Lorain County CC",title:"21-cm Astronomy in a High RFI Environment"},
   {num:27,sec:'phys',presenter:"Samuel Nyarko Osei",inst:"Cleveland State",title:"Computational Modeling of Microfluidic Emulsifying Devices"},
 ];
-
 function renderPosters(list) {
   document.getElementById('bioPosters').innerHTML = list.filter(p=>p.sec==='bio').map(p=>`
     <div class="poster-card">
@@ -668,38 +876,326 @@ function renderPosters(list) {
 renderPosters(POSTERS);
 function filterPosters(q) {
   const f = q.toLowerCase();
-  const filtered = POSTERS.filter(p => (p.title+p.presenter+p.inst).toLowerCase().includes(f));
-  renderPosters(filtered);
+  renderPosters(POSTERS.filter(p => (p.title+p.presenter+p.inst).toLowerCase().includes(f)));
 }
 
 // ── NOTES ──
 let notes = JSON.parse(localStorage.getItem('msno26_notes') || '[]');
-function saveNote() {
-  const who = document.getElementById('note-who').value.trim();
-  const text = document.getElementById('note-text').value.trim();
-  const followup = document.getElementById('note-followup').value;
-  if (!who || !text) { alert('Please fill in both fields.'); return; }
+
+function saveNote(who, text, followup) {
+  who = who || document.getElementById('note-who').value.trim();
+  text = text || document.getElementById('note-text').value.trim();
+  followup = followup || document.getElementById('note-followup').value;
+  if (!who || !text) { alert('Please fill in both fields.'); return false; }
   const note = { who, text, followup, ts: new Date().toLocaleTimeString() };
   notes.unshift(note);
   localStorage.setItem('msno26_notes', JSON.stringify(notes));
-  document.getElementById('note-who').value = '';
-  document.getElementById('note-text').value = '';
+  if (!who && !text) {
+    document.getElementById('note-who').value = '';
+    document.getElementById('note-text').value = '';
+  }
   renderNotes();
+  updateFollowupBadge();
+  return true;
 }
+
 function renderNotes() {
   const el = document.getElementById('notesList');
   if (!notes.length) { el.innerHTML = '<div style="color:var(--gray4);font-size:13px;text-align:center;padding:20px;">No notes yet — start capturing!</div>'; return; }
   el.innerHTML = notes.map((n,i) => `
-    <div class="note-card ${n.followup!=='no'?'followup':''}">
+    <div class="note-card ${n.followup==='urgent'?'urgent':n.followup==='yes'?'followup':''}">
+      <button class="note-del" onclick="deleteNote(${i})">✕</button>
       <div style="display:flex;justify-content:space-between;">
         <div class="note-who">${n.who}</div>
         <div class="note-when">${n.ts}</div>
       </div>
       <div class="note-text">${n.text}</div>
-      ${n.followup!=='no' ? `<div class="note-tag">⚡ Follow-up: ${n.followup==='urgent'?'URGENT':'After conference'}</div>` : ''}
+      ${n.followup==='urgent' ? '<div class="note-tag urgent">⚡ URGENT follow-up</div>' : n.followup==='yes' ? '<div class="note-tag">⚡ Follow-up after conference</div>' : ''}
     </div>`).join('');
 }
+
+function deleteNote(i) {
+  notes.splice(i, 1);
+  localStorage.setItem('msno26_notes', JSON.stringify(notes));
+  renderNotes();
+  updateFollowupBadge();
+}
+
+function updateFollowupBadge() {
+  const count = notes.filter(n => n.followup !== 'no').length;
+  const cnt = document.getElementById('followupCount');
+  const fab = document.getElementById('fabBadge');
+  if (count > 0) {
+    cnt.textContent = `(${count} follow-up${count>1?'s':''})`;
+    fab.textContent = count;
+    fab.style.display = 'block';
+  } else {
+    cnt.textContent = '';
+    fab.style.display = 'none';
+  }
+  // Update nav badge
+  const notesBtn = document.getElementById('notesTabBtn');
+  let badge = notesBtn.querySelector('.nav-badge');
+  if (count > 0) {
+    if (!badge) { badge = document.createElement('span'); badge.className = 'nav-badge'; notesBtn.appendChild(badge); }
+    badge.textContent = count;
+  } else if (badge) badge.remove();
+}
+
 renderNotes();
+updateFollowupBadge();
+
+// ── ACCOUNT DETAIL SHEETS ──
+const ACCOUNT_META = {
+  nasa:    { title: 'NASA – Glenn Research Center', sub: 'Gov · OPP 214764 · Helios 5 CX · $1,704,095' },
+  kent:    { title: 'Kent State University', sub: 'Acad · OPP 165513 · Nexsa G2 · $1,120,000' },
+  akron:   { title: 'University of Akron – Polymers', sub: 'Acad · OPP 210536 + 210787 · $1,794,633 combined' },
+  csu:     { title: 'Cleveland State University', sub: 'Acad · OPP 233742 · Apreo ChemiSEM · $751,876' },
+  ysu:     { title: 'Youngstown State University', sub: 'Acad · OPP 88643 · Helios 5 PFIB CXe · $1,500,000' },
+  walsh:   { title: 'Walsh University', sub: 'Acad · OPP 163893 · Axia ChemiSEM · $145,000' },
+  cmnh:    { title: 'Cleveland Museum of Natural History', sub: 'Non-profit · OPP 253271 · Phenom XL G3 · $90,111' },
+  lubrizol:{ title: 'Lubrizol Corp.', sub: 'Comm · OPP 166981 · Axia ChemiSEM · $200,000' },
+};
+let currentAccountKey = null;
+let accountDetails = JSON.parse(localStorage.getItem('msno26_acctDetails') || '{}');
+
+function openAccountSheet(key) {
+  currentAccountKey = key;
+  const meta = ACCOUNT_META[key];
+  document.getElementById('sheetTitle').textContent = meta.title;
+  document.getElementById('sheetSub').textContent = meta.sub;
+
+  const detail = accountDetails[key] || {};
+  // Interest pills
+  ['hot','warm','cold'].forEach(lvl => {
+    const btn = document.querySelector(`#interestPills button[onclick="setInterest('${lvl}')"]`);
+    btn.className = 'field-pill' + (detail.interest===lvl ? ` active-${lvl}` : '');
+  });
+  document.getElementById('sheetNextAction').value = detail.nextAction || '';
+  document.getElementById('sheetFollowupDate').value = detail.followupDate || '';
+
+  // Account-specific notes
+  const acctNotes = notes.filter(n => n.who.toLowerCase().includes(meta.title.split(' ')[0].toLowerCase()) || n.who.toLowerCase().includes(key));
+  const acctNotesEl = document.getElementById('sheetAccountNotes');
+  acctNotesEl.innerHTML = acctNotes.length ? acctNotes.map(n => `
+    <div style="background:var(--gray1);border-radius:8px;padding:8px 10px;margin-bottom:6px;border-left:3px solid var(--teal);">
+      <div style="font-size:11px;color:var(--gray4);">${n.ts}</div>
+      <div style="font-size:13px;margin-top:3px;">${n.text}</div>
+    </div>`).join('') : '<div style="font-size:12px;color:var(--gray4);padding:6px 0;">No notes for this account yet.</div>';
+
+  // Update interest badge on card
+  updateAccountBadge(key, detail.interest);
+
+  document.getElementById('sheetOverlay').classList.add('open');
+  document.getElementById('accountSheet').classList.add('open');
+}
+
+function setInterest(lvl) {
+  if (!currentAccountKey) return;
+  if (!accountDetails[currentAccountKey]) accountDetails[currentAccountKey] = {};
+  accountDetails[currentAccountKey].interest = lvl;
+  localStorage.setItem('msno26_acctDetails', JSON.stringify(accountDetails));
+  ['hot','warm','cold'].forEach(l => {
+    const btn = document.querySelector(`#interestPills button[onclick="setInterest('${l}')"]`);
+    btn.className = 'field-pill' + (l===lvl ? ` active-${l}` : '');
+  });
+  updateAccountBadge(currentAccountKey, lvl);
+}
+
+function saveAccountDetail() {
+  if (!currentAccountKey) return;
+  if (!accountDetails[currentAccountKey]) accountDetails[currentAccountKey] = {};
+  accountDetails[currentAccountKey].nextAction = document.getElementById('sheetNextAction').value;
+  accountDetails[currentAccountKey].followupDate = document.getElementById('sheetFollowupDate').value;
+  localStorage.setItem('msno26_acctDetails', JSON.stringify(accountDetails));
+  showToast('✓ Account details saved');
+  closeSheet();
+}
+
+function updateAccountBadge(key, interest) {
+  const el = document.getElementById('acct-badge-'+key);
+  if (!el) return;
+  if (interest === 'hot') el.innerHTML = '<span class="badge badge-hot">🔥 Hot</span>';
+  else if (interest === 'warm') el.innerHTML = '<span class="badge badge-warm">☀️ Warm</span>';
+  else if (interest === 'cold') el.innerHTML = '<span class="badge" style="background:#dbeafe;color:#1e40af;">❄️ Cold</span>';
+  else el.innerHTML = '';
+}
+
+function closeSheet() {
+  document.getElementById('sheetOverlay').classList.remove('open');
+  document.getElementById('accountSheet').classList.remove('open');
+  currentAccountKey = null;
+}
+
+function quickNoteForCurrentAccount() {
+  if (!currentAccountKey) return;
+  closeSheet();
+  showTab('notes');
+  const meta = ACCOUNT_META[currentAccountKey];
+  document.getElementById('note-who').value = meta.title;
+  document.getElementById('note-text').focus();
+}
+
+// Restore account badges on load
+Object.entries(accountDetails).forEach(([key, detail]) => {
+  if (detail.interest) updateAccountBadge(key, detail.interest);
+});
+
+// ── MINI CONTACT MODAL ──
+let currentContactName = '';
+function openContactModal(name, inst, role, evt) {
+  if (evt) evt.stopPropagation();
+  currentContactName = name;
+  document.getElementById('contactName').textContent = name;
+  document.getElementById('contactInst').textContent = inst.replace(' 🎯','');
+  document.getElementById('contactRole').textContent = role;
+
+  const personNotes = notes.filter(n => n.who.toLowerCase().includes(name.toLowerCase().split(' ')[0]));
+  const prevEl = document.getElementById('contactPrevNotes');
+  if (personNotes.length) {
+    prevEl.innerHTML = '<div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px;">Previous notes:</div>' +
+      personNotes.slice(0,3).map(n => `<div style="font-size:12px;color:var(--gray5);padding:4px 0;border-bottom:1px solid var(--gray3);">${n.text}</div>`).join('');
+    prevEl.style.display = 'block';
+  } else {
+    prevEl.style.display = 'none';
+  }
+
+  document.getElementById('contactModalBg').classList.remove('hidden');
+  document.getElementById('contactModal').classList.add('open');
+}
+
+function closeContactModal() {
+  document.getElementById('contactModalBg').classList.add('hidden');
+  document.getElementById('contactModal').classList.remove('open');
+  currentContactName = '';
+}
+
+function noteFromContact() {
+  closeContactModal();
+  showTab('notes');
+  document.getElementById('note-who').value = currentContactName;
+  document.getElementById('note-text').focus();
+}
+
+// ── QUICK CAPTURE (FAB) ──
+function openQcap() {
+  document.getElementById('qcapBg').classList.remove('hidden');
+  document.getElementById('qcapModal').classList.add('open');
+  document.getElementById('qcap-who').focus();
+}
+function closeQcap() {
+  document.getElementById('qcapBg').classList.add('hidden');
+  document.getElementById('qcapModal').classList.remove('open');
+  document.getElementById('qcap-who').value = '';
+  document.getElementById('qcap-text').value = '';
+  document.getElementById('qcap-followup').value = 'no';
+  document.getElementById('qcap-who-list').classList.add('hidden');
+}
+function saveQcap() {
+  const who = document.getElementById('qcap-who').value.trim();
+  const text = document.getElementById('qcap-text').value.trim();
+  const followup = document.getElementById('qcap-followup').value;
+  if (!who || !text) { alert('Please fill in both fields.'); return; }
+  const note = { who, text, followup, ts: new Date().toLocaleTimeString() };
+  notes.unshift(note);
+  localStorage.setItem('msno26_notes', JSON.stringify(notes));
+  renderNotes();
+  updateFollowupBadge();
+  closeQcap();
+  showToast('✓ Note saved');
+}
+
+// ── BUSINESS CARD SCANNER ──
+let lastScanData = null;
+async function scanCard(input) {
+  if (!input.files || !input.files[0]) return;
+  if (!API_KEY) { document.getElementById('keyModal').style.display='flex'; return; }
+  const file = input.files[0];
+  const statusEl = document.getElementById('scanStatus');
+  const resultEl = document.getElementById('scanResult');
+  const actionsEl = document.getElementById('scanActions');
+  statusEl.classList.remove('hidden');
+  resultEl.classList.add('hidden');
+  actionsEl.classList.add('hidden');
+  lastScanData = null;
+  // Convert to base64
+  const base64 = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = () => rej(new Error('Read failed'));
+    r.readAsDataURL(file);
+  });
+  const mediaType = file.type || 'image/jpeg';
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': API_KEY,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } },
+            { type: 'text', text: 'Extract contact info from this business card. Return ONLY valid JSON: {"name":"","title":"","company":"","email":"","phone":""}. Use empty string for missing fields. No other text.' }
+          ]
+        }]
+      })
+    });
+    const data = await resp.json();
+    const raw = data.content?.[0]?.text || '{}';
+    let parsed;
+    try { parsed = JSON.parse(raw.replace(/```json|```/g,'').trim()); } catch(e) { parsed = {}; }
+    lastScanData = parsed;
+    // Try to match CRM account
+    let crmMatch = '';
+    const compLower = (parsed.company||'').toLowerCase();
+    const CRM_KEYWORDS = {nasa:'NASA-Glenn Research Center',kent:'Kent State University',akron:'University of Akron',csu:'Cleveland State',ysu:'Youngstown State',walsh:'Walsh University',lubrizol:'Lubrizol',cmnh:'Cleveland Museum of Natural History'};
+    for (const [key, label] of Object.entries(CRM_KEYWORDS)) {
+      if (compLower.includes(key.replace(/[^a-z]/g,'')) || (compLower.includes('nasa') && key==='nasa') || (compLower.includes('akron') && key==='akron') || (compLower.includes('lubrizol') && key==='lubrizol') || (compLower.includes('kent') && key==='kent') || (compLower.includes('cleveland state') && key==='csu') || (compLower.includes('youngstown') && key==='ysu') || (compLower.includes('walsh') && key==='walsh') || (compLower.includes('natural history') && key==='cmnh')) {
+        crmMatch = ` <span style="color:var(--teal);font-weight:700;">🎯 Matches CRM: ${label}</span>`;
+        break;
+      }
+    }
+    statusEl.classList.add('hidden');
+    resultEl.innerHTML = `
+      <div><strong>${parsed.name||'(no name)'}</strong>${crmMatch}</div>
+      ${parsed.title ? `<div style="color:var(--gray5);">${parsed.title}</div>` : ''}
+      ${parsed.company ? `<div>${parsed.company}</div>` : ''}
+      ${parsed.email ? `<div>✉️ ${parsed.email}</div>` : ''}
+      ${parsed.phone ? `<div>📞 ${parsed.phone}</div>` : ''}
+    `;
+    resultEl.classList.remove('hidden');
+    actionsEl.style.display = 'flex';
+    actionsEl.classList.remove('hidden');
+  } catch(err) {
+    statusEl.textContent = 'Error scanning card. Check your API key and connection.';
+  }
+  input.value = '';
+}
+
+function fillNoteFromScan() {
+  if (!lastScanData) return;
+  const who = [lastScanData.name, lastScanData.company].filter(Boolean).join(' · ');
+  document.getElementById('note-who').value = who;
+  const extra = [lastScanData.title, lastScanData.email, lastScanData.phone].filter(Boolean).join(' | ');
+  document.getElementById('note-text').value = extra ? `[From card scan] ${extra}` : '[From card scan]';
+  showTab('notes');
+  document.getElementById('note-text').focus();
+  clearScan();
+}
+
+function clearScan() {
+  lastScanData = null;
+  document.getElementById('scanResult').classList.add('hidden');
+  document.getElementById('scanActions').classList.add('hidden');
+  document.getElementById('scanStatus').classList.add('hidden');
+}
 
 // ── AI CHAT ──
 const SYSTEM = `You are a smart field assistant for a sales/business development professional attending the MSNO 68th Annual May Conference on May 20, 2026 at John Carroll University, Dolan Science Center, University Heights, OH.
@@ -736,10 +1232,11 @@ async function sendChat() {
   const thinkEl = addMsg('Thinking…', 'ai thinking');
   try {
     const notesCtx = notes.length ? '\n\nUSER NOTES FROM TODAY:\n' + notes.map(n=>`- ${n.who}: ${n.text}${n.followup!=='no'?' [FOLLOW-UP]':''}`).join('\n') : '';
+    const acctCtx = Object.keys(accountDetails).length ? '\n\nACCOUNT ENGAGEMENT LEVELS:\n' + Object.entries(accountDetails).map(([k,d])=>`- ${ACCOUNT_META[k]?.title||k}: ${d.interest||'not set'}${d.nextAction?' | Next: '+d.nextAction:''}`).join('\n') : '';
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 600, system: SYSTEM + notesCtx, messages: chatHistory.concat([{role:'user',content:q}]) })
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 600, system: SYSTEM + notesCtx + acctCtx, messages: chatHistory.concat([{role:'user',content:q}]) })
     });
     const data = await res.json();
     const reply = data.content?.[0]?.text || 'Error — check your API key.';
